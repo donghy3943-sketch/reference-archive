@@ -90,7 +90,13 @@ dialog::backdrop{background:#fff}
 .best{border-top:1px solid var(--ink);margin-top:24px}
 .best .head{border-bottom:0;padding-bottom:0}
 .best .head select{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:6px 0;background:none;color:inherit;border-radius:0}
-.bnote{margin:14px 0 0;font-size:13px;color:var(--mute);max-width:880px}
+.bintro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;align-items:start;margin-top:14px}
+.bnote{margin:0;font-size:13px;color:var(--mute)}
+.bchg{border:1px solid var(--ink);padding:14px 18px}
+.bchg h5{margin:0 0 4px;font-size:13px;font-weight:600}
+.bchg .bs{margin:0 0 10px;font-size:12px;color:var(--mute)}
+.bchg ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
+.bchg b{font-weight:600}
 .bsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;padding-top:28px;padding-bottom:12px}
 .bsum h5{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px}
 .bsum ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px}
@@ -111,7 +117,7 @@ dialog::backdrop{background:#fff}
 @media(max-width:760px){
  .menu{gap:14px;font-size:14px}.top{gap:14px}.right{display:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}
- .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}.bsum{grid-template-columns:1fr}.bfil{top:56px}
+ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}.bsum,.bintro{grid-template-columns:1fr}.bfil{top:56px}
  .card h4{font-size:14.5px}.meta{gap:8px;font-size:12px}
  .dl{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto;height:auto;min-height:100%}
  .dl .big{height:52svh}.tx{padding:28px 16px 48px;overflow:visible}
@@ -151,7 +157,7 @@ dialog::backdrop{background:#fff}
     <h3>Bestseller<small id="bsub"></small></h3>
     <div class="tools"><select id="bweek" aria-label="조사 주차"></select></div>
   </div>
-  <p class="bnote pad" id="bnote"></p>
+  <div class="bintro pad"><p class="bnote" id="bnote"></p><div class="bchg" id="bchg" hidden></div></div>
   <div class="bsum pad" id="bsum"></div>
   <div class="bfil pad"><div class="nat" id="bcat"></div><div class="nat" id="bst"></div></div>
   <div class="pad" id="blist"></div>
@@ -251,6 +257,9 @@ function bsum(){
   const w=bw();
   $("bsub").textContent=(w.sub||w.date||"")+" · "+w.books.length+"권";
   $("bnote").textContent=(w.note||[]).join(" ");
+  const c=w.change,li=t=>{const m=t.match(/^([^:]{1,8}):\s*(.*)$/);return '<li>'+(m?'<b>'+esc(m[1])+'</b> '+esc(m[2]):esc(t))+'</li>'};
+  $("bchg").hidden=!c;
+  $("bchg").innerHTML=c?'<h5>'+esc(c.title||"지난주 대비 변화")+'</h5><p class="bs">'+esc(c.basis||"")+'</p><ul>'+(c.items||[]).map(li).join("")+'</ul>':"";
   $("bsum").innerHTML=Object.entries(w.summary||{}).map(([h,l])=>'<div><h5>'+esc(h)+'</h5><ul>'+l.map(t=>{const m=t.match(/^([^:]{1,8}):\s*(.*)$/);return '<li>'+(m?'<b>'+esc(m[1])+'</b> '+esc(m[2]):esc(t))+'</li>'}).join("")+'</ul></div>').join("");
 }
 function bfil(){
