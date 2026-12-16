@@ -6,6 +6,10 @@
 <title>Reference Archive</title>
 <meta name="description" content="출판 디자인 레퍼런스 아카이브: 출판사 브랜딩, 디자인 가치 도서, 그래픽 디자인 사례를 이미지로 모아 본다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/complete/WantedSansVariable.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Orbit&family=Gowun+Dodum&family=Gugi&family=Bagel+Fat+One&family=Moirai+One&family=Gasoek+One&family=Space+Grotesk:wght@500&family=Syne:wght@700&family=Unbounded:wght@600&family=Familjen+Grotesk:wght@500&family=Schibsted+Grotesk:wght@700&family=Big+Shoulders+Display:wght@800&family=Anybody:wdth,wght@75..150,700&family=Instrument+Sans:wght@500&family=Darker+Grotesque:wght@700&family=Archivo:wdth,wght@62..125,800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--ink:#111;--mute:#7a7a7a;--line:#e3e3e3;--bg:#fff;--tile:#f3f3f3}
 *{box-sizing:border-box;min-width:0}
@@ -114,6 +118,29 @@ dialog::backdrop{background:#fff}
 .best .after{height:96px}
 
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* fonts */
+.fonts{padding-bottom:96px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+.font{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:28px 24px 22px;display:grid;gap:12px;align-content:start}
+.font:nth-child(3n){border-right:0}
+.font .spec{font-size:clamp(30px,3.2vw,44px);line-height:1.15;min-height:2.4em;overflow-wrap:anywhere;letter-spacing:-.01em}
+.font h4{margin:0;font-size:16px;font-weight:500}
+.font .by{font-size:13px;color:var(--mute)}
+.font p{margin:0;font-size:14px}
+.font .act{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.font .act a{border-bottom:1px solid var(--ink);padding-bottom:2px}
+.font .act button{color:var(--mute);min-height:32px}
+.font .got{font-size:13px;color:var(--ink)}
+.font.done .spec{opacity:.55}
+.fbar{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.fbar input{width:260px}
+.restore{padding-top:20px;font-size:14px;color:var(--mute)}
+.restore button{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+body.vf .hero,body.vf #index,body.vf #best{display:none}
+body:not(.vf) #fonts{display:none}
+@media(max-width:1100px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.font:nth-child(3n){border-right:1px solid var(--line)}.font:nth-child(2n){border-right:0}}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}.font .spec{min-height:0}.font{border-right:0!important;padding:24px 0}.fbar input{width:100%}}
 @media(max-width:760px){
  .menu{gap:14px;font-size:14px}.top{gap:14px}.right{display:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}
@@ -164,6 +191,16 @@ dialog::backdrop{background:#fff}
   <div class="after"></div>
 </section>
 
+<section id="fonts" class="fonts">
+  <div class="head pad" style="padding-top:104px">
+    <h3>서체 추천<small id="fsub"></small></h3>
+    <div class="tools fbar"><input id="ftxt" type="text" placeholder="미리보기 문구 입력" aria-label="미리보기 문구"></div>
+  </div>
+  <div class="nat pad" id="fkind"></div>
+  <div class="pad"><div class="fgrid" id="fgrid"></div><div class="restore" id="restore"></div>
+  <p class="restore">모두 상업적 사용까지 무료인 SIL 오픈 폰트 라이선스 서체예요. 서체 파일 자체를 판매하는 것만 안 됩니다. 다운로드하면 '받음'으로 표시되고, 겹치거나 필요 없는 서체는 '삭제'로 이 목록에서 지울 수 있어요(이 브라우저에만 저장).</p></div>
+</section>
+
 <footer class="pad">
   <b>Reference<br>Archive</b>
   <div><span>출판사 브랜딩 · 디자인 가치 도서 · 그래픽 디자인 · 주간 베스트셀러</span><span>월·수·금 업데이트, 베스트셀러는 매주 월요일</span></div>
@@ -180,7 +217,7 @@ const toObj=r=>({cat:r[0],date:r[1],name:r[2],url:r[3],who:r[4],where:r[5],point
 const isD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"");
 const nation=i=>(i.where||"").split("·")[0].trim()||"기타";
 const $=id=>document.getElementById(id);
-let items=[],imgs={},cat="전체",nat="전체",q="",L="",hero=[],cur=0,timer=null;
+let vf=location.hash==="#fonts",fonts=[],fk="전체",ftxt="",hid=new Set(),got=new Set(),items=[],imgs={},cat="전체",nat="전체",q="",L="",hero=[],cur=0,timer=null;
 
 function number(){
   items.map((i,k)=>[i,k]).sort((a,b)=>(a[0].date||"").localeCompare(b[0].date||"")||a[1]-b[1]).forEach(([i],n)=>i.no=n+1);
@@ -190,7 +227,7 @@ const pic=i=>imgs[i.url]?'<img loading="lazy" alt="" src="img/'+esc(imgs[i.url])
 const no=i=>"No."+String(i.no).padStart(3,"0");
 
 function menu(){
-  $("menu").innerHTML=["전체",...CATS].map(k=>'<button data-c="'+esc(k)+'" aria-current="'+(k===cat)+'">'+esc(k==="전체"?"All":k)+'</button>').join("")+'<a href="#best">Bestseller</a>';
+  $("menu").innerHTML=["전체",...CATS].map(k=>'<button data-c="'+esc(k)+'" aria-current="'+(!vf&&k===cat)+'">'+esc(k==="전체"?"All":k)+'</button>').join("")+'<a href="#best">Bestseller</a><button data-c="fonts" aria-current="'+vf+'">서체 추천</button>';
 }
 function nats(){
   const pool=items.filter(i=>cat==="전체"||i.cat===cat),cnt={};
@@ -234,7 +271,30 @@ function show(ix){
   const d=$("dlg");d.showModal();d.scrollTop=0;$("dbody").querySelector(".tx").scrollTop=0;
 }
 
-$("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;all();$("index").scrollIntoView()});
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c==="fonts"){history.replaceState(null,"","#fonts");view(true);scrollTo(0,0);return}
+  cat=b.dataset.c;if(vf){history.replaceState(null,"",location.pathname);view(false)}all();$("index").scrollIntoView()});
+const save=()=>{try{localStorage.setItem("ra-font-hid",JSON.stringify([...hid]));localStorage.setItem("ra-font-got",JSON.stringify([...got]))}catch(e){}};
+try{hid=new Set(JSON.parse(localStorage.getItem("ra-font-hid")||"[]"));got=new Set(JSON.parse(localStorage.getItem("ra-font-got")||"[]"))}catch(e){}
+const key=f=>String(f.name).toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9가-힣]/g,"");
+function view(on){vf=on;document.body.classList.toggle("vf",on);menu();solid();if(on)fdraw()}
+function fdraw(){
+  const seen=new Set(),uniq=fonts.filter(f=>{const k=key(f);if(seen.has(k)||seen.has(f.dl))return false;seen.add(k);seen.add(f.dl);return true});
+  const vis=uniq.filter(f=>!hid.has(key(f))),list=vis.filter(f=>fk==="전체"||(fk==="국문"?f.kr:!f.kr));
+  const c=k=>vis.filter(f=>k==="전체"||(k==="국문"?f.kr:!f.kr)).length;
+  $("fkind").innerHTML=["전체","국문","영문"].map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===fk)+'">'+(k==="전체"?"All":k)+" "+c(k)+'</button>').join("");
+  $("fsub").textContent=list.length+"종";
+  $("fgrid").innerHTML=list.map(f=>{const k=key(f),g=got.has(k),t=ftxt||(f.kr?"오래된 기록을 새로 읽는 법":"Reading Old Records Anew");
+    return '<div class="font'+(g?' done':'')+'"><div class="spec" style="font-family:\''+esc(f.family)+'\',sans-serif">'+esc(t)+'</div><h4>'+esc(f.name)+'</h4><div class="by">'+esc(f.maker)+' · '+esc(f.license)+' · '+(f.kr?"국문·영문":"영문")+'</div><p>'+esc(f.note)+'</p><div class="act"><a href="'+esc(safe(f.dl))+'" download data-k="'+esc(k)+'">다운로드 ↓</a><a href="'+esc(safe(f.page))+'" target="_blank" rel="noopener">소개 페이지</a>'+(g?'<span class="got">받음 ✓</span>':'')+'<button data-del="'+esc(k)+'">삭제</button></div></div>'}).join("");
+  $("restore").innerHTML=hid.size?'삭제한 서체 '+hid.size+'개 · <button id="undo">모두 되돌리기</button>':'';
+}
+$("fgrid").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){hid.add(d.dataset.del);save();fdraw();return}
+  const a=e.target.closest("a[data-k]");if(a){got.add(a.dataset.k);save();setTimeout(fdraw,300)}});
+$("fkind").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fk=b.dataset.k;fdraw()});
+$("ftxt").addEventListener("input",e=>{ftxt=e.target.value;fdraw()});
+$("restore").addEventListener("click",e=>{if(e.target.id==="undo"){hid.clear();save();fdraw()}});
+addEventListener("hashchange",()=>{view(location.hash==="#fonts");const t=location.hash&&location.hash!=="#fonts"&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()});
+fetch("fonts.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{fonts=d;if(vf)fdraw()}).catch(()=>{});
 $("nat").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nat=b.dataset.n;nats();grid()});
 $("q").addEventListener("input",e=>{q=e.target.value;grid()});
 $("grid").addEventListener("click",e=>{const a=e.target.closest(".card");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(+a.dataset.i)});
@@ -243,11 +303,11 @@ $("prev").addEventListener("click",()=>go(cur-1));
 $("next").addEventListener("click",()=>go(cur+1));
 $("x").addEventListener("click",()=>$("dlg").close());
 document.addEventListener("keydown",e=>{if($("dlg").open)return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
-const solid=()=>$("top").classList.toggle("solid",scrollY>$("hero").offsetHeight-60);
+function solid(){$("top").classList.toggle("solid",vf||scrollY>$("hero").offsetHeight-60)}
 addEventListener("scroll",solid,{passive:true});solid();
 
 Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch("img/map.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
-.then(([d,m])=>{items=d.map(toObj).filter(i=>i.name&&i.url);imgs=m||{};number();all();heroBuild()})
+.then(([d,m])=>{items=d.map(toObj).filter(i=>i.name&&i.url);imgs=m||{};number();all();heroBuild();view(vf)})
 .catch(()=>{$("empty").hidden=false;$("empty").textContent="데이터를 불러오지 못했어요."});
 /* bestseller */
 const BCATS=["소설","에세이","역사","인문"],BST=["알라딘","예스24","교보문고","영풍문고"];
