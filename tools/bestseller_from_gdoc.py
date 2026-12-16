@@ -66,6 +66,9 @@ for w in weeks:
                 im.thumbnail((360,540)); im.save(f'{imgdir}/{k}','JPEG',quality=74,optimize=True)
             except Exception as e: print('ERR',b['title'],u,repr(e)[:80]); k=''
         b['img']=k
+prev={w['date']:w for w in old}
+for w in weeks:
+    if 'change' in prev.get(w['date'],{}): w['change']=prev[w['date']]['change']
 keep={w['date'] for w in weeks}
 allw=sorted([w for w in old if w['date'] not in keep]+weeks,key=lambda w:w['date'],reverse=True)
 open(out,'w').write(json.dumps(allw,ensure_ascii=False,separators=(',',':')).replace('},{','},\n{')+'\n')
