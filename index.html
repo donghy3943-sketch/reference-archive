@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 아카이브</title>
+<meta name="claude:search" content="출판 디자인 레퍼런스를 이미지 카드로 모아 보는 갤러리 페이지. 출판사 브랜딩, 디자인 가치 도서, 그래픽 디자인 세 분류와 국가로 걸러 보고, 카드를 눌러 디자인 포인트와 적용 아이디어를 읽고 원문 링크로 이동한다. 무드보드, 포트폴리오 아카이브와 비슷한 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#ececec);--mute:light-dark(#5d5d5d,#a4a4a4);--line:light-dark(#dedede,#2e2e2e);--acc:light-dark(#1d3fd6,#7f98ff);--tile:light-dark(#f2f2f0,#1d1d1d);--c1:light-dark(#e9dfd2,#3a3027);--c2:light-dark(#dbe4d6,#28342a);--c3:light-dark(#dcdcec,#2b2b3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{padding-top:clamp(24px,4vw,48px);padding-bottom:12px;display:grid;gap:10px}
+h1{font:700 clamp(34px,5vw,52px)/1.1 "IBM Plex Sans KR",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.meta{color:var(--mute);font-size:14px}
+.meta b{color:var(--ink);font-weight:500}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink);padding-top:10px;padding-bottom:10px;display:grid;gap:8px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.row::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:38px;white-space:nowrap;cursor:pointer;flex:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs button{border:0;border-radius:0;font-weight:700;font-size:17px;padding:0 4px;margin-right:14px;min-height:44px;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--acc);color:var(--acc)}
+.tabs span{font-weight:400;color:var(--mute);font-size:14px;margin-left:4px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button{font-size:14px}
+input{font:inherit;font-size:16px;color:inherit;background:var(--tile);border:0;border-radius:999px;padding:0 16px;min-height:38px;width:220px;flex:none}
+main{padding-top:24px;padding-bottom:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:32px 22px}
+.card{display:flex;flex-direction:column;gap:8px;cursor:pointer;text-decoration:none}
+.pic{aspect-ratio:4/3;background:var(--tile);overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font:700 21px/1.25 "IBM Plex Sans KR",sans-serif}
+.ph[data-c="출판사 브랜딩"]{background:var(--c1)}.ph[data-c="디자인 가치 도서"]{background:var(--c2)}.ph[data-c="그래픽 디자인"]{background:var(--c3)}
+.k{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.new{color:var(--acc);font-weight:700}
+.card h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
+.card p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{color:var(--mute);padding:48px 0}
+dialog{border:0;padding:0;max-width:min(920px,100vw - 24px);width:100%;max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dl .pic{aspect-ratio:auto;min-height:280px}
+.dl .pic img{object-fit:contain;background:var(--tile)}
+.tx{padding:28px;display:grid;gap:14px;align-content:start;overflow:auto;max-height:calc(100vh - 24px)}
+.tx h2{margin:0;font:700 25px/1.25 "IBM Plex Sans KR",sans-serif}
+.tx h4{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:500}
+.tx p{margin:0;font-size:15.5px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;justify-self:start}
+.x{position:absolute;top:10px;right:10px;background:var(--bg);border:0;width:44px;height:44px;padding:0;font-size:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+@media(max-width:700px){.dl{grid-template-columns:1fr}.dl .pic{min-height:220px;max-height:46vh}.tx{max-height:none;padding:20px}dialog{max-height:calc(100vh - 12px);overflow:auto}input{width:160px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 12px}.card h3{font-size:15px}.card p{display:none}.k{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.pic img{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>레퍼런스 아카이브</h1>
+  <div class="meta" id="meta">불러오는 중</div>
+</header>
+<nav class="band">
+  <div class="row tabs" id="tabs"></div>
+  <div class="row chips" id="chips"></div>
+</nav>
+<main class="band"><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>조건에 맞는 사례가 없어요.</div></main>
+<dialog id="dlg"><button class="x" id="x" aria-label="닫기">×</button><div class="dl" id="dbody"></div></dialog>
+<script>
+{
+const SNAP=[];
+const SHEET="15JwRyG471Kd-nLEd_uJRg7hN6RPSV5RQK1RMmCXUyo4";
+const CATS=["출판사 브랜딩","디자인 가치 도서","그래픽 디자인"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+const toObj=r=>({cat:r[0],date:r[1],name:r[2],url:r[3],who:r[4],where:r[5],point:r[6],idea:r[7],tags:r[8]});
+let items=SNAP.map(toObj),imgs={},cat="전체",nat="전체",q="",live=false,stamp="";
+try{cat=localStorage.getItem("ra-cat")||"전체"}catch(e){}
+const nation=i=>(i.where||"").split("·")[0].trim()||"기타";
+const isD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"");
+const latest=()=>items.reduce((m,i)=>isD(i.date)&&i.date>m?i.date:m,"");
+function chips(){
+  const pool=items.filter(i=>cat==="전체"||i.cat===cat),cnt={};
+  pool.forEach(i=>{const n=nation(i);cnt[n]=(cnt[n]||0)+1});
+  const list=Object.keys(cnt).sort((a,b)=>(b==="한국")-(a==="한국")||cnt[b]-cnt[a]);
+  if(nat!=="전체"&&!cnt[nat])nat="전체";
+  document.getElementById("chips").innerHTML='<input id="q" type="search" placeholder="검색" aria-label="검색" value="'+esc(q)+'">'+["전체",...list].map(n=>'<button data-n="'+esc(n)+'" aria-pressed="'+(n===nat)+'">'+esc(n)+(n==="전체"?"":" "+cnt[n])+'</button>').join("");
+}
+function tabs(){
+  const c=k=>k==="전체"?items.length:items.filter(i=>i.cat===k).length;
+  document.getElementById("tabs").innerHTML=["전체",...CATS].map(k=>'<button data-c="'+esc(k)+'" aria-pressed="'+(k===cat)+'">'+esc(k)+'<span>'+c(k)+'</span></button>').join("");
+}
+function pic(i,big){
+  const f=imgs[i.url];
+  return '<div class="pic">'+(f?'<img loading="lazy" alt="" src="img/'+esc(f)+'">':'<div class="ph" data-c="'+esc(i.cat)+'">'+esc(i.name)+'</div>')+'</div>';
+}
+function grid(){
+  const L=latest(),s=q.toLowerCase();
+  const list=items.map((i,ix)=>[i,ix]).filter(([i])=>(cat==="전체"||i.cat===cat)&&(nat==="전체"||nation(i)===nat)&&(!s||[i.name,i.who,i.where,i.point,i.idea,i.tags].join(" ").toLowerCase().includes(s))).sort((a,b)=>b[0].date.localeCompare(a[0].date)||a[1]-b[1]);
+  document.getElementById("grid").innerHTML=list.map(([i,ix])=>'<a class="card" href="'+esc(safe(i.url))+'" data-i="'+ix+'">'+pic(i)+'<div class="k">'+(i.date===L?'<span class="new">새로 추가</span>':'')+'<span>'+esc(i.cat)+'</span><span>'+esc(i.where)+'</span></div><h3>'+esc(i.name)+'</h3><p>'+esc(i.who)+'</p></a>').join("");
+  document.getElementById("empty").hidden=list.length>0;
+}
+function meta(){
+  const n=items.filter(i=>i.date===latest()).length;
+  document.getElementById("meta").innerHTML='<b>'+items.length+'건</b> · 최근 추가 '+esc(latest())+' ('+n+'건) · '+'월·수·금 업데이트'+' · <a href="https://docs.google.com/spreadsheets/d/'+SHEET+'/edit">원본 시트</a>';
+}
+function all(){tabs();chips();grid();meta()}
+function show(ix){
+  const i=items[ix];
+  document.getElementById("dbody").innerHTML=pic(i,1)+'<div class="tx"><div class="k"><span>'+esc(i.cat)+'</span><span>'+esc(i.date)+' 추가</span></div><h2>'+esc(i.name)+'</h2><div><h4>출판사·디자이너</h4><p>'+esc(i.who)+'</p></div><div><h4>국가·연도</h4><p>'+esc(i.where)+'</p></div><div><h4>디자인 포인트</h4><p>'+esc(i.point)+'</p></div><div><h4>학술·역사서 적용 아이디어</h4><p>'+esc(i.idea)+'</p></div><div class="tags">'+String(i.tags||"").split(",").filter(t=>t.trim()).map(t=>'<span>'+esc(t.trim())+'</span>').join("")+'</div><a class="go" href="'+esc(safe(i.url))+'" target="_blank" rel="noopener">원문 페이지 보기 ↗</a></div>';
+  const d=document.getElementById("dlg");d.showModal();d.scrollTop=0;
+}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;try{localStorage.setItem("ra-cat",cat)}catch(_){}all()});
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nat=b.dataset.n;chips();grid()});
+document.getElementById("chips").addEventListener("input",e=>{if(e.target.id!=="q")return;q=e.target.value;grid()});
+document.getElementById("grid").addEventListener("click",e=>{const a=e.target.closest(".card");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(+a.dataset.i)});
+document.getElementById("x").addEventListener("click",()=>document.getElementById("dlg").close());
+document.getElementById("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
+stamp=latest();
+all();
+Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch("img/map.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,m])=>{items=d.map(toObj);imgs=m||{};all()}).catch(()=>{document.getElementById("meta").textContent="데이터를 불러오지 못했어요."});
+}
+</script>
+</body>
+</html>
