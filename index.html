@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .logo{font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
 .menu{display:flex;gap:20px;font-size:16px;overflow-x:auto;scrollbar-width:none}
 .menu::-webkit-scrollbar{display:none}
-.menu button{white-space:nowrap;padding:6px 0;flex:none}
+.menu button,.menu a{white-space:nowrap;padding:6px 0;flex:none}
 .menu button[aria-current=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .right{margin-left:auto;display:flex;gap:18px;font-size:16px;white-space:nowrap}
 
@@ -86,10 +86,32 @@ dialog::backdrop{background:#fff}
 .go{justify-self:start;font-size:16px;border-bottom:1px solid var(--ink);padding-bottom:4px}
 .close{position:fixed;top:16px;right:clamp(16px,4.9vw,70px);z-index:3;font-size:16px;min-height:44px;padding:0 4px;background:#fff}
 
-@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* bestseller */
+.best{border-top:1px solid var(--ink);margin-top:24px}
+.best .head{border-bottom:0;padding-bottom:0}
+.best .head select{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:6px 0;background:none;color:inherit;border-radius:0}
+.bnote{margin:14px 0 0;font-size:13px;color:var(--mute);max-width:880px}
+.bsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;padding-top:28px;padding-bottom:12px}
+.bsum h5{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px}
+.bsum ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px}
+.bsum b{font-weight:600}
+.bfil{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:6px;padding-bottom:6px;margin-top:20px;position:sticky;top:56px;background:rgba(255,255,255,.96);z-index:5}
+.bfil .nat{border:0;padding:6px 0}
+.bfil .nat:first-child button{font-size:16px}
+.bstore{padding-top:40px}
+.bstore>h4{margin:0;font-size:22px;font-weight:400;letter-spacing:-.01em;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.bstore>h4 small{font-size:13px;color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 20px;padding-top:24px}
+.bgrid .pic{aspect-ratio:2/3}
+.bgrid .pic img{object-fit:contain;background:var(--tile)}
+.bgrid .rk{font-size:28px;line-height:1;font-weight:400;margin-top:12px;letter-spacing:-.02em}
+.best .after{height:96px}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){
  .menu{gap:14px;font-size:14px}.top{gap:14px}.right{display:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}
+ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}.bsum{grid-template-columns:1fr}.bfil{top:56px}
  .card h4{font-size:14.5px}.meta{gap:8px;font-size:12px}
  .dl{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto;height:auto;min-height:100%}
  .dl .big{height:52svh}.tx{padding:28px 16px 48px;overflow:visible}
@@ -124,9 +146,21 @@ dialog::backdrop{background:#fff}
   <div class="empty pad" id="empty" hidden>조건에 맞는 사례가 없어요.</div>
 </main>
 
+<section class="best" id="best" aria-label="주간 베스트셀러">
+  <div class="head pad">
+    <h3>Bestseller<small id="bsub"></small></h3>
+    <div class="tools"><select id="bweek" aria-label="조사 주차"></select></div>
+  </div>
+  <p class="bnote pad" id="bnote"></p>
+  <div class="bsum pad" id="bsum"></div>
+  <div class="bfil pad"><div class="nat" id="bcat"></div><div class="nat" id="bst"></div></div>
+  <div class="pad" id="blist"></div>
+  <div class="after"></div>
+</section>
+
 <footer class="pad">
   <b>Reference<br>Archive</b>
-  <div><span>출판사 브랜딩 · 디자인 가치 도서 · 그래픽 디자인</span><span>월·수·금 업데이트</span><a href="https://docs.google.com/spreadsheets/d/15JwRyG471Kd-nLEd_uJRg7hN6RPSV5RQK1RMmCXUyo4/edit" target="_blank" rel="noopener">원본 시트</a></div>
+  <div><span>출판사 브랜딩 · 디자인 가치 도서 · 그래픽 디자인 · 주간 베스트셀러</span><span>월·수·금 업데이트, 베스트셀러는 매주 월요일</span><a href="https://docs.google.com/spreadsheets/d/15JwRyG471Kd-nLEd_uJRg7hN6RPSV5RQK1RMmCXUyo4/edit" target="_blank" rel="noopener">원본 시트</a></div>
 </footer>
 
 <dialog id="dlg"><button class="close" id="x">Close</button><div class="dl" id="dbody"></div></dialog>
@@ -150,7 +184,7 @@ const pic=i=>imgs[i.url]?'<img loading="lazy" alt="" src="img/'+esc(imgs[i.url])
 const no=i=>"No."+String(i.no).padStart(3,"0");
 
 function menu(){
-  $("menu").innerHTML=["전체",...CATS].map(k=>'<button data-c="'+esc(k)+'" aria-current="'+(k===cat)+'">'+esc(k==="전체"?"All":k)+'</button>').join("");
+  $("menu").innerHTML=["전체",...CATS].map(k=>'<button data-c="'+esc(k)+'" aria-current="'+(k===cat)+'">'+esc(k==="전체"?"All":k)+'</button>').join("")+'<a href="#best">Bestseller</a>';
 }
 function nats(){
   const pool=items.filter(i=>cat==="전체"||i.cat===cat),cnt={};
@@ -209,6 +243,39 @@ addEventListener("scroll",solid,{passive:true});solid();
 Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch("img/map.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
 .then(([d,m])=>{items=d.map(toObj).filter(i=>i.name&&i.url);imgs=m||{};number();all();heroBuild()})
 .catch(()=>{$("empty").hidden=false;$("empty").textContent="데이터를 불러오지 못했어요."});
+/* bestseller */
+const BCATS=["소설","에세이","역사","인문"],BST=["알라딘","예스24","교보문고","영풍문고"];
+let weeks=[],wk=0,bcat="소설",bst="전체";
+const bw=()=>weeks[wk]||{books:[],summary:{},sections:{},note:[]};
+function bsum(){
+  const w=bw();
+  $("bsub").textContent=(w.sub||w.date||"")+" · "+w.books.length+"권";
+  $("bnote").textContent=(w.note||[]).join(" ");
+  $("bsum").innerHTML=Object.entries(w.summary||{}).map(([h,l])=>'<div><h5>'+esc(h)+'</h5><ul>'+l.map(t=>{const m=t.match(/^([^:]{1,8}):\s*(.*)$/);return '<li>'+(m?'<b>'+esc(m[1])+'</b> '+esc(m[2]):esc(t))+'</li>'}).join("")+'</ul></div>').join("");
+}
+function bfil(){
+  $("bcat").innerHTML=BCATS.map(c=>'<button data-c="'+esc(c)+'" aria-pressed="'+(c===bcat)+'">'+esc(c)+'</button>').join("");
+  $("bst").innerHTML=["전체",...BST].map(n=>'<button data-n="'+esc(n)+'" aria-pressed="'+(n===bst)+'">'+esc(n==="전체"?"All stores":n)+'</button>').join("");
+}
+function blist(){
+  const w=bw(),B=w.books.map((b,ix)=>[b,ix]);
+  $("blist").innerHTML=BST.filter(s=>bst==="전체"||s===bst).map(s=>{
+    const l=B.filter(([b])=>b.cat===bcat&&b.store===s).sort((a,b)=>a[0].rank-b[0].rank);
+    if(!l.length)return "";
+    return '<div class="bstore"><h4>'+esc(s)+'<small>'+esc((w.sections||{})[bcat+"|"+s]||"")+'</small></h4><div class="bgrid">'+l.map(([b,ix])=>'<a class="card" href="'+esc(safe(b.url))+'" data-b="'+ix+'"><div class="pic">'+(b.img?'<img loading="lazy" alt="" src="img/bs/'+esc(b.img)+'">':'<div class="ph">'+esc(b.title)+'</div>')+'</div><div class="rk">'+b.rank+'</div><h4>'+esc(b.title)+'</h4><p>'+esc(b.author)+' | '+esc(b.pub)+'</p></a>').join("")+'</div></div>';
+  }).join("")||'<div class="empty">이 주차에는 자료가 없어요.</div>';
+}
+function bshow(ix){
+  const b=bw().books[ix];
+  $("dbody").innerHTML='<div class="big">'+(b.img?'<img alt="" src="img/bs/'+esc(b.img)+'">':'<div class="ph">'+esc(b.title)+'</div>')+'</div><div class="tx"><div class="k"><span>'+esc(b.store)+' '+b.rank+'위</span><span>'+esc(b.cat)+'</span><span>'+esc(bw().date)+' 조사</span></div><h2>'+esc(b.title)+'</h2><dl><dt>저자</dt><dd>'+esc(b.author)+'</dd><dt>출판사</dt><dd>'+esc(b.pub)+'</dd><dt>서체</dt><dd>'+esc(b.font)+'</dd><dt>색상</dt><dd>'+esc(b.color)+'</dd><dt>그래픽</dt><dd>'+esc(b.graphic)+'</dd></dl><a class="go" href="'+esc(safe(b.url))+'" target="_blank" rel="noopener">'+esc(b.store)+'에서 보기 →</a></div>';
+  const d=$("dlg");d.showModal();d.scrollTop=0;$("dbody").querySelector(".tx").scrollTop=0;
+}
+function ball(){bsum();bfil();blist()}
+$("bweek").addEventListener("change",e=>{wk=+e.target.value;ball()});
+$("bcat").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bcat=b.dataset.c;bfil();blist()});
+$("bst").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bst=b.dataset.n;bfil();blist()});
+$("blist").addEventListener("click",e=>{const a=e.target.closest(".card");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();bshow(+a.dataset.b)});
+fetch("bestsellers.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{weeks=d.sort((a,b)=>b.date.localeCompare(a.date));$("bweek").innerHTML=weeks.map((w,k)=>'<option value="'+k+'">'+esc(w.date)+'</option>').join("");$("bweek").hidden=weeks.length<2;ball()}).catch(()=>{$("blist").innerHTML='<div class="empty">베스트셀러 자료를 불러오지 못했어요.</div>'});
 }
 </script>
 </body>
