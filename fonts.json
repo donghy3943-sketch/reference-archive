@@ -541,5 +541,115 @@
 "page": "https://velvetyne.fr/fonts/compagnon/",
 "added": "2026-12-17",
 "preview": "fonts/Compagnon-Bold.woff2"
+},
+{
+"name": "Grandiflora One (그랜디플로라)",
+"family": "Grandiflora One",
+"maker": "JAMO",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "가늘고 긴 획에 붓 맺음을 살린 명조 계열 한글 디스플레이체. 문화사·예술사 표지 제목을 우아하게 걸 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/grandifloraone/GrandifloraOne-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Grandiflora+One",
+"added": "2026-12-21"
+},
+{
+"name": "Single Day (싱글데이)",
+"family": "Single Day",
+"maker": "DXKorea",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "자음·모음 속을 무늬로 채운 장식 한글. 짧은 띠지 문구·굿즈 포인트로.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/singleday/SingleDay-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Single+Day",
+"added": "2026-12-21"
+},
+{
+"name": "Cute Font (큐트폰트)",
+"family": "Cute Font",
+"maker": "TypoDesign Lab",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "네모난 획을 짧게 끊은 픽셀풍 한글. 어린이 교양서나 연표 숫자 라벨에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cutefont/CuteFont-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Cute+Font",
+"added": "2026-12-21"
+},
+{
+"name": "Dongle (동글)",
+"family": "Dongle",
+"maker": "YoonDesign",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "폭이 좁고 키가 작은 둥근 한글. 좁은 책등이나 긴 부제를 한 줄에 넣을 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/dongle/Dongle-Bold.ttf",
+"page": "https://fonts.google.com/specimen/Dongle",
+"added": "2026-12-21"
+},
+{
+"name": "Reggae One",
+"family": "Reggae One",
+"maker": "Fontworks",
+"license": "SIL OFL 1.1",
+"lang": "jp",
+"note": "획을 칼로 자른 듯한 굵은 일본 디스플레이체(일문·영문). 강렬한 영문 표지 제목에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/reggaeone/ReggaeOne-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Reggae+One",
+"added": "2026-12-21"
+},
+{
+"name": "Nabla",
+"family": "Nabla",
+"maker": "Arthur Reinders Folmer · Just van Rossum",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "등각투상 입체 블록에 색이 들어간 컬러 가변 서체. 화면용 포스터·전시 사인에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/nabla/Nabla%5BEDPT,EHLT%5D.ttf",
+"page": "https://fonts.google.com/specimen/Nabla",
+"added": "2026-12-21"
+},
+{
+"name": "Honk",
+"family": "Honk",
+"maker": "Ek Type · Toshi Omagari",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "네온관처럼 빛나는 3D 컬러 가변 서체. 대중문화·도시 야경 주제에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/honk/Honk%5BMORF,SHLN%5D.ttf",
+"page": "https://fonts.google.com/specimen/Honk",
+"added": "2026-12-21"
+},
+{
+"name": "Kablammo",
+"family": "Kablammo",
+"maker": "Vectro Type",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "글자 조각이 흔들리고 튀는 움직이는 가변 서체. 만화·대중문화사 표지 실험용.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/kablammo/Kablammo%5BMORF%5D.ttf",
+"page": "https://fonts.google.com/specimen/Kablammo",
+"added": "2026-12-21"
+},
+{
+"name": "Workbench",
+"family": "Workbench",
+"maker": "Jens Kutilek",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "옛 컴퓨터 화면의 주사선·번짐을 조절하는 비트맵풍 서체. 정보화·기술사 장 표제에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/workbench/Workbench%5BBLED,SCAN%5D.ttf",
+"page": "https://fonts.google.com/specimen/Workbench",
+"added": "2026-12-21"
+},
+{
+"name": "Jacquard 24",
+"family": "Jacquard 24",
+"maker": "Sarah Cadigan-Fried",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "직조 패턴처럼 촘촘한 칸으로 만든 블랙레터. 직물·공예사나 중세 주제를 디지털하게 풀 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/jacquard24/Jacquard24-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Jacquard+24",
+"added": "2026-12-21"
 }
 ]
