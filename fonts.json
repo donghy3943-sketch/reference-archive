@@ -651,5 +651,115 @@
 "dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/jacquard24/Jacquard24-Regular.ttf",
 "page": "https://fonts.google.com/specimen/Jacquard+24",
 "added": "2026-12-21"
+},
+{
+"name": "Gamja Flower (감자꽃)",
+"family": "Gamja Flower",
+"maker": "YoonDesign",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "색연필로 꾹꾹 눌러 쓴 듯한 손글씨. 생활사·구술사 책에서 인물의 목소리를 인용할 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/gamjaflower/GamjaFlower-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Gamja+Flower",
+"added": "2026-12-28"
+},
+{
+"name": "Poor Story (푸어스토리)",
+"family": "Poor Story",
+"maker": "Yoon Design",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "좁고 삐뚤빼뚤한 메모 글씨. 일기·편지 사료를 다룬 지면의 주석이나 손글씨 메모 연출에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/poorstory/PoorStory-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Poor+Story",
+"added": "2026-12-28"
+},
+{
+"name": "Diphylleia (디필레이아)",
+"family": "Diphylleia",
+"maker": "JAMO",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "가는 획 끝에 붓 맺음을 살린 단아한 한글 디스플레이체. 문학사·예술사 표지 제목을 차분하게 걸 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/diphylleia/Diphylleia-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Diphylleia",
+"added": "2026-12-28"
+},
+{
+"name": "Nanum Brush Script (나눔손글씨 붓)",
+"family": "Nanum Brush Script",
+"maker": "Sandoll · Naver",
+"license": "SIL OFL 1.1",
+"lang": "kr",
+"note": "빠르게 휘두른 붓글씨. 조선사·서예사 책의 제목이나 장 표제에 힘 있는 획을 줄 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/nanumbrushscript/NanumBrushScript-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Nanum+Brush+Script",
+"added": "2026-12-28"
+},
+{
+"name": "Yusei Magic",
+"family": "Yusei Magic",
+"maker": "Tanukifont",
+"license": "SIL OFL 1.1",
+"lang": "jp",
+"note": "매직펜으로 쓴 일본 손글씨(일문·영문). 손으로 쓴 라벨·견출지 느낌을 낼 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/yuseimagic/YuseiMagic-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Yusei+Magic",
+"added": "2026-12-28"
+},
+{
+"name": "Danfo",
+"family": "Danfo",
+"maker": "Afrotype",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "나이지리아 라고스 버스 글씨에서 온, 획이 부풀었다 오그라드는 가변 서체. 아프리카사·도시 교통사에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/danfo/Danfo%5BELSH%5D.ttf",
+"page": "https://fonts.google.com/specimen/Danfo",
+"added": "2026-12-28"
+},
+{
+"name": "Bungee Tint",
+"family": "Bungee Tint",
+"maker": "David Jonathan Ross",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "간판용 Bungee에 색을 겹쳐 입힌 컬러 서체. 거리 간판·사인 문화를 다룰 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/bungeetint/BungeeTint-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Bungee+Tint",
+"added": "2026-12-28"
+},
+{
+"name": "Rubik Puddles",
+"family": "Rubik Puddles",
+"maker": "NaN",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "글자 바닥에 물웅덩이가 고인 듯한 굵은 고딕. 기후·물 환경사 표지 실험용.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/rubikpuddles/RubikPuddles-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Rubik+Puddles",
+"added": "2026-12-28"
+},
+{
+"name": "Tilt Warp",
+"family": "Tilt Warp",
+"maker": "Andy Clymer",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "글자를 앞뒤로 기울여 입체감을 주는 가변 서체. 표지 제목에 원근감을 넣을 때.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/tiltwarp/TiltWarp%5BXROT,YROT%5D.ttf",
+"page": "https://fonts.google.com/specimen/Tilt+Warp",
+"added": "2026-12-28"
+},
+{
+"name": "Rubik Wet Paint",
+"family": "Rubik Wet Paint",
+"maker": "NaN",
+"license": "SIL OFL 1.1",
+"lang": "en",
+"note": "페인트가 흘러내리는 굵은 고딕. 벽화·그라피티 문화사나 전시 포스터에.",
+"dl": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/rubikwetpaint/RubikWetPaint-Regular.ttf",
+"page": "https://fonts.google.com/specimen/Rubik+Wet+Paint",
+"added": "2026-12-28"
 }
 ]
